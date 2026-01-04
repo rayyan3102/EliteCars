@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Cars | EliteCars</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>EliteCars</span>
+            </div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/cars" class="active">Cars</a>
+                <a href="/cars" class="btn">Book Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="cars-page">
+        <div class="container">
+            <h1>Our Luxury Cars</h1>
+            <p class="subtitle">Select from premium collection</p>
+            
+            <div class="cars-grid">
+                {% for car in cars %}
+                <div class="car-card">
+                    <div class="car-image">
+                        <!-- Images handled in frontend only -->
+                        {% if car.id == 1 %}
+                        <img src="https://hips.hearstapps.com/hmg-prod/images/2026-rolls-royce-phantom-pr-123-690cd211484fb.jpg?crop=0.553xw:0.554xh;0.106xw,0.344xh&resize=1200:*" alt="Car">
+                        {% elif car.id == 2 %}
+                        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 3 %}
+                        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 4 %}
+                        <img src="https://images.unsplash.com/photo-1514316454349-750a7fd3da3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 5 %}
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 6 %}
+                        <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 7 %}
+                        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 8 %}
+                        <img src="https://images.unsplash.com/photo-1534093607318-f025413f49cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% endif %}
+                        
+                        {% if car.available %}
+                        <span class="available-badge">Available</span>
+                        {% else %}
+                        <span class="booked-badge">Booked</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="car-info">
+                        <h3>{{ car.name }}</h3>
+                        <p class="price">${{ car.price }}/day</p>
+                        
+                        {% if car.available %}
+                        <a href="/book/{{ car.id }}" class="book-btn">Book Now</a>
+                        {% else %}
+                        <button class="book-btn disabled" disabled>Not Available</button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

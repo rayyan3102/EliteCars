@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book {{ car.name }} | EliteCars</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>EliteCars</span>
+            </div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/cars">Cars</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="booking-page">
+        <div class="container">
+            <div class="booking-wrapper">
+                <!-- Car Details -->
+                <div class="car-side">
+                    <div class="car-image-large">
+                        {% if car.id == 1 %}
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 2 %}
+                        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 3 %}
+                        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 4 %}
+                        <img src="https://images.unsplash.com/photo-1514316454349-750a7fd3da3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 5 %}
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 6 %}
+                        <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 7 %}
+                        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% elif car.id == 8 %}
+                        <img src="https://images.unsplash.com/photo-1534093607318-f025413f49cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Car">
+                        {% endif %}
+                    </div>
+                    
+                    <h2>{{ car.name }}</h2>
+                    <p class="car-price">${{ car.price }} per day</p>
+                    
+                    <div class="specs">
+                        <div class="spec">
+                            <i class="fas fa-star"></i>
+                            <span>Luxury Class</span>
+                        </div>
+                        <div class="spec">
+                            <i class="fas fa-user-friends"></i>
+                            <span>4 Seats</span>
+                        </div>
+                        <div class="spec">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Insured</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Booking Form -->
+                <div class="form-side">
+                    <h3>Book This Car</h3>
+                    
+                    <form id="bookingForm">
+                        <input type="hidden" id="carId" value="{{ car.id }}">
+                        
+                        <div class="form-group">
+                            <input type="text" id="customerName" placeholder="Your Full Name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="tel" placeholder="Phone Number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Rental Days</label>
+                            <input type="number" value="1" min="1" required>
+                        </div>
+                        
+                        <div class="price-summary">
+                            <p>Total: <span>${{ car.price }}</span></p>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Confirm Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
